@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "home": "Home",
+    "songs": "Repertoire",
+    "calendar": "Calendar",
+    "messages": "Messages",
+    "more": "More",
+    "main": "Main navigation",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "back": "Back",
+    "close": "Close",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "search": "Search"
+  },
+  "states": {
+    "loading": "Loading …",
+    "empty": "Nothing here yet",
+    "error": "Something went wrong",
+    "offline": "You are offline"
+  },
+  "voiceParts": {
+    "T1": "1st tenor",
+    "T2": "2nd tenor",
+    "B1": "1st bass",
+    "B2": "2nd bass"
+  },
+  "roles": {
+    "member": "Member",
+    "editor": "Editor",
+    "admin": "Administrator"
+  },
+  "noAccess": "No access",
+  "comingSoon": "Coming soon",
+  "profileLoadError": "Could not load your profile.",
+  "userMenu": {
+    "open": "Open user menu",
+    "profile": "Profile",
+    "theme": "Appearance",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "logout": "Sign out",
+    "viewAs": "View as",
+    "viewAsActive": "Viewing the app as {{role}}. Tap to go back to {{real}}."
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  },
+  "poweredBy": "Powered by",
+  "relative": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "yesterday": "yesterday"
+  },
+  "dateField": {
+    "datePlaceholder": "dd.mm.yyyy",
+    "timePlaceholder": "hh:mm",
+    "dateUnreadable": "Write the date as dd.mm.yyyy.",
+    "timeUnreadable": "Write the time as hh:mm (00–23).",
+    "openCalendar": "Open calendar"
+  },
+  "update": {
+    "available": "New version available",
+    "refresh": "Update now",
+    "later": "Not now"
+  }
+}

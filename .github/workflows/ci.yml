@@ -1,0 +1,203 @@
+# Tests and scans (Trivy) every push to main, every pull request and once a week. On pushes to
+# main it also builds the app and deploys the site (Cloudflare Pages) and the files Worker, and
+# publishes a release when package.json has a version that is not released yet (docs/RELEASES.md). Database migrations are NOT applied here:
+# run them by hand (docs/SETUP.md), so a push can never change the live database.
+#
+# Repository settings needed for deploying (Settings -> Secrets and variables -> Actions):
+#   secret   CLOUDFLARE_API_TOKEN    token with "Cloudflare Pages: Edit" and "Workers Scripts: Edit"
+#   variable CLOUDFLARE_ACCOUNT_ID
+#   variable VITE_SUPABASE_URL              e.g. https://xxxx.supabase.co
+#   variable VITE_SUPABASE_PUBLISHABLE_KEY  the public (publishable) key, never the secret key
+#   variable VITE_FILES_API_URL             the Worker URL, no trailing slash
+#   variable VITE_VAPID_PUBLIC_KEY
+#   variable APP_ORIGIN                     the site URL, e.g. https://<pages-project>.pages.dev
+#   variable VAPID_SUBJECT                  e.g. mailto:styret@example.no
+# Optional variables:
+#   variable VITE_CHOIR_NAME                the choir's name in the app (default: Koret)
+#   variable VITE_CHOIR_SHORT_NAME          short name for the home screen (default: VITE_CHOIR_NAME)
+#   variable VITE_BRAND_COLOR               brand colour #rrggbb (default: #5e6ad2)
+#   variable VITE_BRAND_COLOR_DARK          brand colour in dark mode (default: VITE_BRAND_COLOR)
+#   variable VITE_DEFAULT_LANGUAGE          nb or en, when the browser asks for neither (default: en)
+#   variable PAGES_PROJECT                  Cloudflare Pages project name (default: korista)
+#   variable WORKER_NAME, R2_BUCKET         files Worker and R2 bucket (default: korista-files)
+# The deploy itself is scripts/deploy.sh, which installation repositories can call too.
+# Until CLOUDFLARE_API_TOKEN is set, the deploy job is skipped and only the tests run.
+# Dependabot pull requests for test tools (minor and patch versions) are merged automatically once
+# the tests and the scan pass; build tools, app dependencies, GitHub Actions and major versions wait for a person.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1'   # Mondays: catches new vulnerabilities in unchanged code
+
+permissions:
+  contents: read
+
+env:
+  PAGES_PROJECT: ${{ vars.PAGES_PROJECT || 'korista' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - run: npm ci --no-audit --no-fund
+      - run: npm test --silent
+      # Check that the production build works (with placeholder settings; nothing is deployed).
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: placeholder
+          VITE_FILES_API_URL: https://files.example.org
+          VITE_VAPID_PUBLIC_KEY: placeholder
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Full report (all severities, also problems without a fix yet) for the Security tab.
+      - name: Trivy report
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          format: sarif
+          output: trivy.sarif
+          exit-code: '0'
+      # Code scanning is free for public repositories only.
+      - name: Upload to the Security tab
+        if: ${{ !github.event.repository.private }}
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: trivy.sarif
+          category: trivy
+      # The gate: fails only for HIGH or CRITICAL problems that have a fix, in code that ships
+      # (npm devDependencies are not scanned by default) or in leaked secrets.
+      - name: Trivy gate
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          format: table
+          exit-code: '1'
+          skip-setup-trivy: true
+
+  automerge:
+    needs: [test, security]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      # Only type definitions are merged automatically: every other package runs code in the deploy
+      # job or ships in the app, so a hijacked release there must be reviewed by a person.
+      - name: Merge safe updates
+        if: >-
+          steps.meta.outputs.update-type != 'version-update:semver-major' &&
+          steps.meta.outputs.dependency-group == 'types'
+        run: gh pr merge --squash --delete-branch "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
+
+  # The release note is the version's section of CHANGELOG.md, followed by GitHub's list of
+  # changes. test/changelog.test.ts makes sure that section exists.
+  release:
+    needs: [test, security]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Publish a release for a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          awk -v heading="## $version" '$0 == heading { on = 1; next } /^## / && on { exit } on' CHANGELOG.md > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Korista $version" \
+            --notes-file notes.md --generate-notes
+
+  deploy:
+    needs: [test, security]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Skip when Cloudflare is not configured
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping deploy (see .github/workflows/ci.yml)."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: env.HAS_TOKEN == 'true'
+        with:
+          node-version: lts/*
+      - if: env.HAS_TOKEN == 'true'
+        run: npm ci --no-audit --no-fund
+      # Deploys the send-push Edge Function when SUPABASE_ACCESS_TOKEN is set (scripts/deploy.sh).
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        if: env.HAS_TOKEN == 'true'
+        with:
+          version: 3.6.0
+
+      - name: Build and deploy
+        if: env.HAS_TOKEN == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_FILES_API_URL: ${{ vars.VITE_FILES_API_URL }}
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
+          VITE_CHOIR_NAME: ${{ vars.VITE_CHOIR_NAME }}
+          VITE_CHOIR_SHORT_NAME: ${{ vars.VITE_CHOIR_SHORT_NAME }}
+          VITE_BRAND_COLOR: ${{ vars.VITE_BRAND_COLOR }}
+          VITE_BRAND_COLOR_DARK: ${{ vars.VITE_BRAND_COLOR_DARK }}
+          VITE_DEFAULT_LANGUAGE: ${{ vars.VITE_DEFAULT_LANGUAGE }}
+          APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          WORKER_NAME: ${{ vars.WORKER_NAME }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+        run: scripts/deploy.sh

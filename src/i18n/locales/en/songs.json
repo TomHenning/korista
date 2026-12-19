@@ -1,0 +1,68 @@
+{
+  "title": "Repertoire",
+  "newSong": "+ New song",
+  "searchLabel": "Search the repertoire",
+  "tabs": {
+    "active": "Active",
+    "upcoming": "Upcoming",
+    "archive": "Archive"
+  },
+  "emptyList": "No songs here yet.",
+  "noResults": "No matches.",
+  "loadError": "Could not load songs.",
+  "composer": "Composer",
+  "arranger": "Arranger",
+  "language": "Language",
+  "remarks": "Notes from the editors",
+  "edit": "Edit",
+  "backToSongs": "Back to repertoire",
+  "sections": {
+    "audio": "Audio tracks",
+    "other": "Other files",
+    "sheets": "Scores and lyrics"
+  },
+  "noSheets": "No scores or lyrics yet.",
+  "noAudio": "No audio tracks yet.",
+  "noOther": "No other files.",
+  "openLyrics": "Open lyrics",
+  "open": "Open",
+  "download": "Download",
+  "fileError": "Could not open the file.",
+  "voicePart": {
+    "T1": "1st tenor",
+    "T2": "2nd tenor",
+    "B1": "1st bass",
+    "B2": "2nd bass",
+    "all": "All"
+  },
+  "hasScores": "Has scores",
+  "hasAudio": "Has audio tracks",
+  "hasLyrics": "Has lyrics",
+  "notFound": "The song does not exist.",
+  "fileKind": {
+    "score": "Score",
+    "lyrics": "Lyrics",
+    "text": "Text in the app"
+  },
+  "select": {
+    "start": "Select several",
+    "done": "Done",
+    "selectAll": "Select all",
+    "count_one": "{{count}} selected",
+    "count_other": "{{count}} selected",
+    "moveTo": {
+      "active": "Move to Active",
+      "upcoming": "Move to Upcoming",
+      "archive": "Move to Archive"
+    },
+    "moved_one": "{{count}} song moved.",
+    "moved_other": "{{count}} songs moved.",
+    "moveError": "Could not move the songs.",
+    "listLabel": "Practice list",
+    "addToList": "Add to practice list",
+    "added_one": "{{count}} song added to “{{name}}”.",
+    "added_other": "{{count}} songs added to “{{name}}”.",
+    "alreadyInList": "The songs are already in “{{name}}”.",
+    "addError": "Could not add the songs to the practice list."
+  }
+}

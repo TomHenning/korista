@@ -1,0 +1,68 @@
+{
+  "title": "Repertoar",
+  "newSong": "+ Ny sang",
+  "searchLabel": "Søk i repertoaret",
+  "tabs": {
+    "active": "Aktive",
+    "upcoming": "Kommende",
+    "archive": "Arkiv"
+  },
+  "emptyList": "Ingen sanger her ennå.",
+  "noResults": "Ingen treff.",
+  "loadError": "Kunne ikke laste sanger.",
+  "composer": "Komponist",
+  "arranger": "Arrangør",
+  "language": "Språk",
+  "remarks": "Merknader fra redaksjonen",
+  "edit": "Rediger",
+  "backToSongs": "Til repertoaret",
+  "sections": {
+    "audio": "Lydfiler",
+    "other": "Andre filer",
+    "sheets": "Noter og tekster"
+  },
+  "noSheets": "Ingen noter eller tekster ennå.",
+  "noAudio": "Ingen lydfiler ennå.",
+  "noOther": "Ingen andre filer.",
+  "openLyrics": "Åpne sangtekst",
+  "open": "Åpne",
+  "download": "Last ned",
+  "fileError": "Kunne ikke åpne filen.",
+  "voicePart": {
+    "T1": "1. tenor",
+    "T2": "2. tenor",
+    "B1": "1. bass",
+    "B2": "2. bass",
+    "all": "Alle"
+  },
+  "hasScores": "Har noten",
+  "hasAudio": "Har lydfiler",
+  "hasLyrics": "Har sangtekst",
+  "notFound": "Sangen finnes ikke.",
+  "fileKind": {
+    "score": "Noter",
+    "lyrics": "Sangtekst",
+    "text": "Tekst i appen"
+  },
+  "select": {
+    "start": "Velg flere",
+    "done": "Ferdig",
+    "selectAll": "Velg alle",
+    "count_one": "{{count}} valgt",
+    "count_other": "{{count}} valgt",
+    "moveTo": {
+      "active": "Flytt til Aktive",
+      "upcoming": "Flytt til Kommende",
+      "archive": "Flytt til Arkiv"
+    },
+    "moved_one": "{{count}} sang flyttet.",
+    "moved_other": "{{count}} sanger flyttet.",
+    "moveError": "Kunne ikke flytte sangene.",
+    "listLabel": "Øveliste",
+    "addToList": "Legg til i øveliste",
+    "added_one": "{{count}} sang lagt til i «{{name}}».",
+    "added_other": "{{count}} sanger lagt til i «{{name}}».",
+    "alreadyInList": "Sangene er allerede i «{{name}}».",
+    "addError": "Kunne ikke legge sangene til i øvelisten."
+  }
+}

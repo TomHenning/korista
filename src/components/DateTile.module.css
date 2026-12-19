@@ -1,0 +1,31 @@
+.tile {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.month {
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.day {
+  margin-top: 3px;
+  font-size: 18px;
+  font-weight: var(--weight-semibold);
+}
+.highlight {
+  background: var(--brand-soft);
+}
+.highlight .month {
+  color: var(--brand);
+}

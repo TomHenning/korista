@@ -1,0 +1,33 @@
+{
+  "greeting": "Hei, {{name}}!",
+  "upcoming": {
+    "title": "Neste øvelser og konserter",
+    "empty": "Ingen kommende arrangementer",
+    "error": "Kunne ikke laste arrangementer",
+    "kommer": "Kommer",
+    "kommerIkke": "Kommer ikke",
+    "saved": "Svar lagret",
+    "saveError": "Kunne ikke lagre svaret",
+    "openEvent": "Åpne"
+  },
+  "practiceList": {
+    "title": "Øveliste",
+    "open": "Åpne",
+    "none": "Ingen øveliste er valgt ennå",
+    "empty": "Ingen sanger på øvelisten ennå",
+    "error": "Kunne ikke laste øvelisten"
+  },
+  "polls": {
+    "title": "Avstemninger du ikke har svart på",
+    "empty": "Ingen åpne avstemninger for deg",
+    "error": "Kunne ikke laste avstemninger",
+    "open": "Stem",
+    "all": "Se alle"
+  },
+  "pending": {
+    "title": "Venter på godkjenning",
+    "text": "{{count}} medlemmer venter på godkjenning.",
+    "link": "Se medlemmer",
+    "error": "Kunne ikke laste antall"
+  }
+}

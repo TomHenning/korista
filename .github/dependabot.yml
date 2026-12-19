@@ -1,0 +1,55 @@
+# Dependency updates. Small updates (minor and patch) are grouped and proposed once a week. Major
+# versions come as one pull request each and are never merged automatically.
+# Type definitions (npm group types) are merged automatically by the automerge job in
+# workflows/ci.yml once CI passes: they hold no code that runs. Everything else (test and build
+# tools, app code, GitHub Actions) is merged by a person, because it runs in the deploy job of
+# choir repositories, next to their deploy token, or ships in the app.
+# New versions wait 7 days before they are proposed, so a hijacked release that is pulled again
+# quickly never reaches us. Security updates (Dependabot alerts) are not delayed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: deps
+    groups:
+      # Type definitions: merged automatically when CI passes.
+      types:
+        patterns:
+          - "@types/*"
+          - "@cloudflare/workers-types"
+        update-types: [minor, patch]
+      # Remaining dev dependencies (test, build and deploy tools, e.g. vitest, vite, wrangler): a person merges them.
+      build-tools:
+        dependency-type: development
+        update-types: [minor, patch]
+      # Code that ships in the app: CI runs, a person merges.
+      app-minor-and-patch:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directories: [/, /deploy]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Oslo
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+    commit-message:
+      prefix: ci
+    groups:
+      # GitHub Actions: a person merges these (they run with the deploy token in choir repositories).
+      actions-minor-and-patch:
+        update-types: [minor, patch]

@@ -1,0 +1,7 @@
+.number {
+  min-width: 2ch;
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}

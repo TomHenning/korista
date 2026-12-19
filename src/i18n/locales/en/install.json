@@ -1,0 +1,16 @@
+{
+  "title": "Add to home screen",
+  "installed": "Korista is on your home screen. Open it from there to get notifications and full screen.",
+  "intro": "Add Korista to your home screen to open it like a normal app, use it offline and get notifications.",
+  "button": "Add to home screen",
+  "ios": {
+    "step1": "Tap the Share button (the square with an arrow pointing up) at the bottom or top of the browser.",
+    "step2": "Scroll down and choose \"Add to Home Screen\".",
+    "step3": "Tap \"Add\". Then open Korista from your home screen.",
+    "push": "On iPhone and iPad you only get notifications when Korista is opened from the home screen."
+  },
+  "other": {
+    "step1": "Open the browser menu (three dots).",
+    "step2": "Choose \"Install app\" or \"Add to Home screen\"."
+  }
+}

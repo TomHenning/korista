@@ -1,0 +1,86 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.hint {
+  color: var(--text-muted);
+  margin: var(--space-3) 0;
+}
+
+.lyrics {
+  max-width: 65ch;
+  margin: 0 auto;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text);
+  padding: var(--space-2) 0;
+}
+
+.size14 {
+  font-size: 14px;
+}
+
+.size16 {
+  font-size: 16px;
+}
+
+.size18 {
+  font-size: 18px;
+}
+
+.size20 {
+  font-size: 20px;
+}
+
+.size22 {
+  font-size: 22px;
+}
+
+.size24 {
+  font-size: 24px;
+}
+
+.size26 {
+  font-size: 26px;
+}
+
+.size28 {
+  font-size: 28px;
+}
+
+.size30 {
+  font-size: 30px;
+}
+
+.size32 {
+  font-size: 32px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swatch {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--swatch);
+  flex-shrink: 0;
+}

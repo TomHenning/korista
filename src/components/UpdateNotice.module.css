@@ -1,0 +1,83 @@
+.notice {
+  position: fixed;
+  z-index: 50;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + var(--shell-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+}
+
+.text {
+  margin-right: var(--space-2);
+  white-space: nowrap;
+}
+
+.refresh,
+.dismiss {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.refresh svg,
+.dismiss svg {
+  width: 18px;
+  height: 18px;
+}
+
+.refresh {
+  background: var(--brand);
+  color: var(--brand-text);
+}
+
+.refresh:disabled {
+  cursor: progress;
+}
+
+/* Turns while the new version takes over, so the tap visibly did something. */
+.refresh[aria-busy='true'] svg {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refresh[aria-busy='true'] svg {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.dismiss {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.dismiss:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+@media (pointer: coarse) {
+  .refresh,
+  .dismiss {
+    width: 44px;
+    height: 44px;
+  }
+}

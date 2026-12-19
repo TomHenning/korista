@@ -1,0 +1,77 @@
+{
+  "nav": {
+    "home": "Hjem",
+    "songs": "Repertoar",
+    "calendar": "Kalender",
+    "messages": "Meldinger",
+    "more": "Mer",
+    "main": "Hovednavigasjon",
+    "unread_one": "{{count}} ulest",
+    "unread_other": "{{count}} uleste"
+  },
+  "actions": {
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "delete": "Slett",
+    "edit": "Rediger",
+    "add": "Legg til",
+    "back": "Tilbake",
+    "close": "Lukk",
+    "retry": "Prøv igjen",
+    "confirm": "Bekreft",
+    "search": "Søk"
+  },
+  "states": {
+    "loading": "Laster …",
+    "empty": "Ingenting her ennå",
+    "error": "Noe gikk galt",
+    "offline": "Du er frakoblet"
+  },
+  "voiceParts": {
+    "T1": "1. tenor",
+    "T2": "2. tenor",
+    "B1": "1. bass",
+    "B2": "2. bass"
+  },
+  "roles": {
+    "member": "Medlem",
+    "editor": "Redaktør",
+    "admin": "Administrator"
+  },
+  "noAccess": "Ingen tilgang",
+  "comingSoon": "Kommer snart",
+  "profileLoadError": "Kunne ikke laste profilen din.",
+  "userMenu": {
+    "open": "Åpne brukermeny",
+    "profile": "Profil",
+    "theme": "Utseende",
+    "themeSystem": "System",
+    "themeLight": "Lys",
+    "themeDark": "Mørk",
+    "logout": "Logg ut",
+    "viewAs": "Vis som",
+    "viewAsActive": "Viser appen som {{role}}. Trykk for å gå tilbake til {{real}}."
+  },
+  "sidebar": {
+    "collapse": "Skjul sidemenyen",
+    "expand": "Vis sidemenyen"
+  },
+  "poweredBy": "Drevet av",
+  "relative": {
+    "today": "i dag",
+    "tomorrow": "i morgen",
+    "yesterday": "i går"
+  },
+  "dateField": {
+    "datePlaceholder": "dd.mm.åååå",
+    "timePlaceholder": "tt:mm",
+    "dateUnreadable": "Skriv datoen som dd.mm.åååå.",
+    "timeUnreadable": "Skriv klokkeslettet som tt:mm (00–23).",
+    "openCalendar": "Åpne kalender"
+  },
+  "update": {
+    "available": "Ny versjon er klar",
+    "refresh": "Oppdater nå",
+    "later": "Ikke nå"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "player": "Avspiller",
+  "play": "Spill",
+  "pause": "Pause",
+  "back10": "−10 s",
+  "forward10": "+10 s",
+  "position": "Posisjon",
+  "speed": "Hastighet",
+  "loop": "Løkke",
+  "setA": "Sett A",
+  "setB": "Sett B",
+  "clearLoop": "Nullstill løkke",
+  "loopStatus": "Løkke {{a}}–{{b}}",
+  "loopHint": "Spill av, og trykk A og B for å gjenta et utdrag",
+  "loopFrom": "Løkke fra {{a}}, trykk B ved slutten",
+  "loadError": "Kunne ikke laste lydfilen",
+  "all": "Alle",
+  "listTitle": "Øvefiler",
+  "voicePart": {
+    "T1": "1. tenor",
+    "T2": "2. tenor",
+    "B1": "1. bass",
+    "B2": "2. bass",
+    "all": "Alle"
+  }
+}

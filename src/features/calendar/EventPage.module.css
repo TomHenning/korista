@@ -1,0 +1,69 @@
+.summary {
+  margin-bottom: var(--space-5);
+}
+
+.setlist {
+  margin-bottom: var(--space-5);
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.whenText {
+  flex: 1;
+  min-width: 0;
+}
+
+.date {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.time {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.place {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--text-muted);
+}
+
+.place a {
+  color: var(--text);
+}
+
+.description {
+  margin: var(--space-3) 0 0;
+  white-space: pre-line;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

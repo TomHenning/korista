@@ -1,0 +1,62 @@
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-4);
+  background: var(--bg);
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-6) var(--space-5);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--space-5);
+}
+
+/* The full logo, which may hold the name in letters too small for a header */
+.logo {
+  width: auto;
+  max-width: 128px;
+  height: auto;
+  max-height: 112px;
+  object-fit: contain;
+  margin-bottom: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-xl);
+  margin: 0;
+}
+
+.subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+/* On a phone the card dissolves into the page */
+@media (max-width: 480px) {
+  .screen {
+    align-items: flex-start;
+    padding-top: 12vh;
+  }
+
+  .card {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+}

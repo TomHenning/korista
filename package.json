@@ -1,0 +1,46 @@
+{
+  "name": "korista",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit --pretty false && tsc -p tsconfig.node.json --noEmit --pretty false && tsc -p tsconfig.worker.json --noEmit --pretty false && tsc -p tsconfig.functions.json --noEmit --pretty false",
+    "test": "node scripts/test.mjs"
+  },
+  "dependencies": {
+    "@pushforge/builder": "^2.0.5",
+    "@supabase/supabase-js": "^2.120.1",
+    "i18next": "^27.2.13",
+    "jose": "^6.3.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "@electric-sql/pglite": "^0.6.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  },
+  "overrides": {
+    "glob": "^14.0.6"
+  }
+}

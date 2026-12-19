@@ -1,0 +1,121 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: var(--weight-medium);
+}
+
+.switch input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand);
+}
+
+/* The page header carries the name on screen; paper gets its own heading. */
+.printTitle {
+  display: none;
+}
+
+.program {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--border);
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.song {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.number {
+  min-width: 2ch;
+  color: var(--text-muted);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.break {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  font-style: italic;
+  text-align: center;
+}
+
+@media print {
+  /* Print only the programme: no app chrome, black on white. */
+  :global(header),
+  [data-print='hide'] {
+    display: none !important;
+  }
+
+  .printTitle {
+    display: block;
+    margin: 0 0 1rem;
+    font-size: 24pt;
+  }
+
+  .title {
+    font-size: 18pt;
+  }
+
+  .number,
+  .note,
+  .break,
+  .heading {
+    color: #444;
+  }
+
+  .song,
+  .break {
+    break-inside: avoid;
+  }
+}

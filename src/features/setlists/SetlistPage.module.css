@@ -1,0 +1,32 @@
+.summaryCard {
+  margin-bottom: var(--space-5);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.practiceList {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.notes {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.programLink {
+  align-self: flex-start;
+  font-weight: var(--weight-medium);
+}

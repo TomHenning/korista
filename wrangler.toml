@@ -1,0 +1,20 @@
+name = "korista-files"
+main = "worker/src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "korista-files"
+
+[vars]
+SUPABASE_URL = "https://YOUR-PROJECT.supabase.co"
+SUPABASE_PUBLISHABLE_KEY = "YOUR-PUBLISHABLE-KEY"
+APP_ORIGIN = "https://YOUR-APP.pages.dev"
+VAPID_PUBLIC_KEY = "YOUR-VAPID-PUBLIC-KEY"
+VAPID_SUBJECT = "mailto:admin@example.org"
+
+# Secrets (set with `npx wrangler secret put`):
+# SUPABASE_SECRET_KEY, HOOK_SECRET, LINK_SECRET, VAPID_PRIVATE_KEY
+
+[triggers]
+crons = ['0 6 * * *']

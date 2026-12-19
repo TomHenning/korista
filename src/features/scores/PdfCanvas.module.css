@@ -1,0 +1,25 @@
+.container {
+  width: 100%;
+}
+
+/* Sized by the canvas, so a zoomed page can be wider than the screen and scroll */
+.page {
+  position: relative;
+  width: max-content;
+  margin-inline: auto;
+}
+
+/* Inverts the canvas and the overlay together, so annotations stay aligned; hue-rotate keeps pen hues */
+.inverted {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.canvas {
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

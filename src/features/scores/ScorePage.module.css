@@ -1,0 +1,132 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.backLink {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: calc(-1 * var(--space-2));
+  color: var(--text);
+  font-size: 1.75rem;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.header {
+  gap: var(--space-2);
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pageInfo {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.zoomBtn,
+.navBtn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-1);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  color: var(--text);
+  transition: background var(--duration) var(--ease);
+}
+
+.zoomBtn:hover,
+.navBtn:hover {
+  background: var(--surface-hover);
+}
+
+.zoomBtn svg {
+  display: block;
+  margin: auto;
+}
+
+.zoomBtn[aria-pressed='true'] {
+  background: var(--brand-soft-strong);
+}
+
+.zoomBtn:disabled,
+.navBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.main {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+  touch-action: pan-y;
+}
+
+/* Zoomed in, one finger moves the page in every direction instead of turning it */
+.zoomed {
+  touch-action: pan-x pan-y;
+  cursor: grab;
+}
+
+.zoomed:active {
+  cursor: grabbing;
+}
+
+.loading,
+.noPages {
+  display: block;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-5);
+}
+
+.nav {
+  position: fixed;
+  bottom: calc(var(--shell-bottom, 0px) + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-1);
+}

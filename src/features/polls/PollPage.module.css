@@ -1,0 +1,96 @@
+.choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  font-weight: var(--weight-medium);
+  margin-bottom: var(--space-1);
+}
+
+
+.hint {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-3);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  /* The same box whether chosen or not, so choosing only changes the background */
+  padding: var(--space-2) var(--space-3);
+  margin: 0 calc(var(--space-3) * -1);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease);
+}
+
+.optionChecked {
+  background-color: var(--brand-soft);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+.error {
+  color: var(--danger);
+  margin-top: var(--space-3);
+}
+
+.muted {
+  color: var(--text-muted);
+  margin-top: var(--space-3);
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.resultLabel {
+  flex: 1;
+  font-weight: var(--weight-medium);
+}
+
+.resultMeta {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.bar {
+  flex: 2;
+  height: 1.5rem;
+  appearance: none;
+  background: var(--surface-sunken);
+  border-radius: var(--radius);
+  margin: 0 var(--space-3);
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--surface-sunken);
+  border-radius: var(--radius);
+}
+
+.bar::-webkit-progress-value {
+  background: var(--brand-soft-strong);
+  border-radius: var(--radius);
+}
+
+.bar::-moz-progress-bar {
+  background: var(--brand-soft-strong);
+  border-radius: var(--radius);
+}
+
+.card {
+  padding: var(--space-4);
+}

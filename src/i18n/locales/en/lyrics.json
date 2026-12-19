@@ -1,0 +1,9 @@
+{
+  "title": "Lyrics",
+  "loadError": "Could not load the lyrics.",
+  "noLyrics": "No lyrics have been added yet.",
+  "fontSmaller": "Smaller text",
+  "fontLarger": "Larger text",
+  "highlightMine": "Highlight my part",
+  "legend": "Parts in the lyrics"
+}

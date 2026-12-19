@@ -1,0 +1,9 @@
+{
+  "title": "Sangtekst",
+  "loadError": "Kunne ikke laste sangteksten.",
+  "noLyrics": "Ingen sangtekst er lagt inn ennå.",
+  "fontSmaller": "Mindre skrift",
+  "fontLarger": "Større skrift",
+  "highlightMine": "Fremhev min stemme",
+  "legend": "Stemmer i teksten"
+}

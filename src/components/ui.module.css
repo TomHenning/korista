@@ -1,0 +1,428 @@
+/* Shared component styles. Tokens: src/styles/global.css. Rules: docs/DESIGN-SYSTEM.md */
+
+/* ---------------------------------------------------------------- Button */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--duration) var(--ease), border-color var(--duration) var(--ease),
+    box-shadow var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.button:hover {
+  text-decoration: none;
+}
+.button:disabled {
+  cursor: not-allowed;
+}
+/* Disabled (nothing to do yet) looks neutral, not like a faded brand button */
+.button:disabled:not([aria-busy='true']) {
+  background: var(--surface-sunken);
+  border-color: var(--border);
+  color: var(--text-subtle);
+}
+/* A disabled ghost button stays quiet: no box, just faded text */
+.ghost:disabled:not([aria-busy='true']) {
+  background: transparent;
+  border-color: transparent;
+}
+/* Busy keeps its colour so the action stays recognisable while it runs */
+.button[aria-busy='true'] {
+  opacity: 0.75;
+}
+.primary {
+  background: var(--brand);
+  color: var(--brand-text);
+  box-shadow: var(--shadow-sm);
+}
+.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 88%, var(--text));
+}
+.secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.ghost {
+  background: transparent;
+  color: var(--text-muted);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.danger {
+  background: var(--danger);
+  color: var(--danger-text);
+  box-shadow: var(--shadow-sm);
+}
+.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 88%, #000);
+}
+.small {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+.block {
+  display: flex;
+  width: 100%;
+}
+.busy {
+  position: relative;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- Field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: var(--space-4);
+}
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-muted);
+}
+.input {
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: max(16px, var(--text-md)); /* 16px+ stops iPhone from zooming in */
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+}
+.inputWrap {
+  position: relative;
+  display: flex;
+}
+.inputWrap > .input {
+  flex: 1;
+  min-width: 0;
+  padding-right: calc(var(--control-height) + var(--space-1));
+}
+.inputEnd {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.inputEnd:hover {
+  color: var(--text);
+}
+/* The native date input that only lends its calendar to the date field */
+.pickerSource {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+textarea.input {
+  padding: var(--space-2) var(--space-3);
+  min-height: 96px;
+  line-height: var(--leading);
+  resize: vertical;
+}
+select.input {
+  appearance: none;
+  padding-right: var(--space-6);
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.input::placeholder {
+  color: var(--text-subtle);
+}
+.input:hover:not(:disabled):not(:focus) {
+  border-color: color-mix(in srgb, var(--border-strong) 60%, var(--text-subtle));
+}
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--focus-ring);
+}
+.input:disabled,
+.input[readonly] {
+  background: var(--surface-sunken);
+  color: var(--text-muted);
+  box-shadow: none;
+}
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.error {
+  color: var(--danger);
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- Page */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+}
+.pageHeader {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--header-height);
+  padding: 0 var(--space-4);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.pageHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.pageTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  margin-left: calc(-1 * var(--space-1));
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.backLink::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 0 6px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.backLink:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  text-decoration: none;
+}
+.pageMark {
+  height: 26px;
+  width: auto;
+  display: block;
+}
+.pageMarkLink {
+  display: inline-flex;
+  align-items: center;
+  margin-right: var(--space-1);
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+}
+/* With the sidebar (wide screens) the logo is there, not in every page header */
+@media (min-width: 1024px) {
+  .inShell .pageMarkLink {
+    display: none;
+  }
+}
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+/* Links passed as page actions look like small buttons; the first is the main action */
+.actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.actions > a:hover {
+  background: var(--surface-hover);
+  text-decoration: none;
+}
+.actions > a:first-child {
+  background: var(--brand);
+  border-color: transparent;
+  color: var(--brand-text);
+}
+.actions > a:first-child:hover {
+  background: color-mix(in srgb, var(--brand) 88%, var(--text));
+}
+.actions > button {
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-4) calc(var(--space-6) + var(--shell-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .pageHeader {
+    padding: 0 var(--space-6);
+  }
+  .main {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+/* The scroll area stays full width; the content is centred and capped. */
+.content {
+  margin-inline: auto;
+  width: 100%;
+}
+.content_narrow {
+  max-width: 28rem;
+}
+.content_normal {
+  max-width: 48rem;
+}
+.content_wide {
+  max-width: none;
+}
+/* fill: the content takes the full height (chat with a composer at the bottom) */
+.content_fill {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- Card and Section */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cardPadded {
+  padding: var(--space-4);
+}
+.section {
+  margin-bottom: var(--space-6);
+}
+.section:last-child {
+  margin-bottom: 0;
+}
+.sectionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.sectionAction {
+  font-size: var(--text-sm);
+}
+
+/* ---------------------------------------------------------------- Feedback */
+.spinner {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.emptyState {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-md);
+}
+.emptyStateCompact {
+  padding: var(--space-4);
+}
+.emptyStateCompact p {
+  margin: 0;
+}
+.emptyStateIcon {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-3);
+  opacity: 0.8;
+}
+.errorMessage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+}

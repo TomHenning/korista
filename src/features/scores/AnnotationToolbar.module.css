@@ -1,0 +1,134 @@
+/* Floats at the lower right of the score, above the bottom navigation on phones. */
+.dock {
+  position: fixed;
+  right: var(--space-3);
+  bottom: calc(var(--shell-bottom, 0px) + var(--space-3));
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+.fab {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--brand);
+  color: var(--brand-text);
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+}
+
+.palette {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(6px);
+}
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.tool:hover {
+  background: var(--surface-hover);
+}
+
+.tool[aria-pressed='true'],
+.tool[aria-expanded='true'] {
+  background: var(--brand);
+  color: var(--brand-text);
+}
+
+.tool:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.done {
+  color: var(--brand);
+}
+
+.swatch {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.colorWrap {
+  position: relative;
+}
+
+/* Opens to the left of the column. */
+.colors {
+  position: absolute;
+  top: 0;
+  right: calc(100% + var(--space-2));
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.status {
+  margin: 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.status:empty {
+  display: none;
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.shared {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}

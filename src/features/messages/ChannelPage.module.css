@@ -1,0 +1,147 @@
+/* On wide screens the chat keeps a readable column in the middle */
+.log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-2) max(var(--space-2), calc((100% - 48rem) / 2)) var(--space-4);
+}
+
+.day {
+  width: fit-content;
+  margin: var(--space-4) auto var(--space-1);
+  padding: 2px var(--space-3);
+  border-radius: 999px;
+  background: var(--surface-hover);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.day::first-letter {
+  text-transform: uppercase;
+}
+
+.chatComposer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) max(0px, calc((100% - 48rem) / 2)) 0;
+  border-top: 1px solid var(--border);
+}
+
+.inputRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* One line that grows with the text, up to a few lines */
+.input {
+  flex: 1;
+  min-height: 44px;
+  max-height: 10rem;
+  field-sizing: content;
+  resize: none;
+  /* 44px tall: one 24px line plus the border */
+  padding: 9px var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.sendButton {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.older {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-2);
+}
+
+.replies {
+  margin-left: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+}
+
+.composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.composer textarea {
+  width: 100%;
+}
+
+/* The field spans the width; only the Send button sits at the right. */
+.composer > :first-child {
+  align-self: stretch;
+}
+
+.composer > :first-child label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+
+.composerTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+}
+
+.pollLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--brand);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.pollLink:hover {
+  text-decoration: underline;
+}
+
+.asChoir {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.asChoir input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand);
+}

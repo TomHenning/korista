@@ -1,0 +1,26 @@
+{
+  "player": "Player",
+  "play": "Play",
+  "pause": "Pause",
+  "back10": "−10 s",
+  "forward10": "+10 s",
+  "position": "Position",
+  "speed": "Speed",
+  "loop": "Loop",
+  "setA": "Set A",
+  "setB": "Set B",
+  "clearLoop": "Clear loop",
+  "loopStatus": "Loop {{a}}–{{b}}",
+  "loopHint": "Play, then press A and B to repeat a passage",
+  "loopFrom": "Loop from {{a}}, press B at the end",
+  "loadError": "Could not load the audio file",
+  "all": "All",
+  "listTitle": "Rehearsal tracks",
+  "voicePart": {
+    "T1": "1st tenor",
+    "T2": "2nd tenor",
+    "B1": "1st bass",
+    "B2": "2nd bass",
+    "all": "All"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Legg til på hjem-skjermen",
+  "installed": "Korista er lagt til på hjem-skjermen din. Åpne den derfra, så får du varsler og fullskjerm.",
+  "intro": "Legg Korista på hjem-skjermen, så åpner den seg som en vanlig app, virker uten nett og kan gi deg varsler.",
+  "button": "Legg til på hjem-skjermen",
+  "ios": {
+    "step1": "Trykk på Del-knappen (firkanten med pil opp) nederst eller øverst i nettleseren.",
+    "step2": "Bla ned og velg «Legg til på Hjem-skjerm».",
+    "step3": "Trykk «Legg til». Åpne Korista fra hjem-skjermen etterpå.",
+    "push": "På iPhone og iPad får du bare varsler når Korista er åpnet fra hjem-skjermen."
+  },
+  "other": {
+    "step1": "Åpne menyen i nettleseren (tre prikker).",
+    "step2": "Velg «Installer app» eller «Legg til på startskjermen»."
+  }
+}

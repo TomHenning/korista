@@ -1,0 +1,33 @@
+{
+  "greeting": "Hi, {{name}}!",
+  "upcoming": {
+    "title": "Next rehearsals and concerts",
+    "empty": "No upcoming events",
+    "error": "Could not load events",
+    "kommer": "Coming",
+    "kommerIkke": "Not coming",
+    "saved": "Response saved",
+    "saveError": "Could not save response",
+    "openEvent": "Open"
+  },
+  "practiceList": {
+    "title": "Practice list",
+    "open": "Open",
+    "none": "No practice list chosen yet",
+    "empty": "No songs on the practice list yet",
+    "error": "Could not load the practice list"
+  },
+  "polls": {
+    "title": "Polls you haven't voted in",
+    "empty": "No open polls for you",
+    "error": "Could not load polls",
+    "open": "Vote",
+    "all": "See all"
+  },
+  "pending": {
+    "title": "Awaiting approval",
+    "text": "{{count}} members awaiting approval.",
+    "link": "View members",
+    "error": "Could not load count"
+  }
+}

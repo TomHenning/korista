@@ -1,0 +1,89 @@
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-5);
+}
+
+.choirName {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.01em;
+}
+
+.today {
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.today::first-letter {
+  text-transform: uppercase;
+}
+
+/* Event row on the home page: date tile, title and time, response buttons. */
+.eventRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+.eventRow + .eventRow {
+  border-top: 1px solid var(--border);
+}
+.eventBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px;
+  justify-content: center;
+}
+/* The global a:hover underline would stay on after a tap on phones */
+.eventBody:hover {
+  text-decoration: none;
+}
+/* Same hover as a calendar row; the response buttons cannot sit inside the link */
+.eventRow:has(.eventBody:hover) {
+  background: var(--surface-hover);
+}
+.eventTitle {
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.eventMeta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.eventMeta::first-letter {
+  text-transform: uppercase;
+}
+/* Narrow phones: the response buttons go on their own line under the text */
+@media (max-width: 480px) {
+  .eventRow {
+    grid-template-columns: auto 1fr;
+  }
+  .eventRow > :last-child {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+.note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-sm);
+  color: var(--success);
+}
+.pending {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  border-color: color-mix(in srgb, var(--warning) 30%, transparent);
+  background: var(--warning-soft);
+}

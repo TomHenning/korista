@@ -1,0 +1,11 @@
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Rounded square background with primary color -->
+  <rect x="0" y="0" width="512" height="512" rx="64" fill="#003366"/>
+  <!-- Music note (eighth note) - white -->
+  <path d="M 256 160 L 256 320 A 48 48 0 0 0 304 320 L 304 240 L 384 240" fill="none" stroke="#ffffff" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="304" cy="320" r="48" fill="#ffffff"/>
+  <!-- Three dots suggesting voices -->
+  <circle cx="192" cy="220" r="24" fill="#ffffff"/>
+  <circle cx="128" cy="280" r="24" fill="#ffffff"/>
+  <circle cx="256" cy="360" r="24" fill="#ffffff"/>
+</svg>

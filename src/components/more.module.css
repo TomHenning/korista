@@ -1,0 +1,427 @@
+/* List, Tabs, Badge, Dialog and the app navigation. Tokens: src/styles/global.css */
+
+/* ---------------------------------------------------------------- List
+ * A list is a card with hairline separators between rows. */
+.list {
+  list-style: none;
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.list:last-child {
+  margin-bottom: 0;
+}
+.listItem + .listItem {
+  border-top: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition: background var(--duration) var(--ease);
+}
+a.row,
+button.row {
+  cursor: pointer;
+}
+a.row:hover,
+button.row:hover {
+  background: var(--surface-hover);
+  text-decoration: none;
+}
+.row:focus-visible {
+  box-shadow: inset var(--focus-ring);
+  border-radius: 0;
+}
+.rowStart,
+.rowEnd {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.rowStart:empty,
+.rowEnd:empty {
+  display: none;
+}
+.rowBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rowTitle {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  overflow-wrap: anywhere;
+}
+.rowSubtitle {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- Tabs (segmented control) */
+.tabs {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: var(--space-4);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+  scrollbar-width: none;
+}
+.tab {
+  flex: none;
+  min-height: 32px;
+  padding: 0 var(--space-3);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+.tab:hover {
+  color: var(--text);
+}
+.tab:focus-visible {
+  box-shadow: var(--focus-ring);
+}
+.tabActive {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+@media (pointer: coarse) {
+  .tab {
+    min-height: 40px;
+  }
+}
+
+/* ---------------------------------------------------------------- Badge */
+.badgeCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--brand);
+  color: var(--brand-text);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.badgeDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* ---------------------------------------------------------------- Dialog */
+.dialog {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: min(92vw, 480px);
+  max-height: 85vh;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+.dialog::backdrop {
+  background: rgba(15, 15, 15, 0.4);
+  backdrop-filter: blur(2px);
+}
+.dialogInner {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: 85vh;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.dialogTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.dialogClose {
+  min-width: 32px;
+  min-height: 32px;
+  margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.dialogClose:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------------------------------------------------------------- App shell and navigation
+ * Phones and tablets: a tab bar at the bottom. Wide screens: a sidebar on the left. */
+.shell {
+  --shell-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
+}
+.bottomNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.navBrand,
+.collapseButton {
+  display: none;
+}
+.bottomNavList {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bottomNavLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: var(--nav-height);
+  padding: var(--space-1);
+  color: var(--text-subtle);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: var(--weight-medium);
+  transition: color var(--duration) var(--ease);
+}
+.bottomNavLink:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+.bottomNavLink:focus-visible {
+  box-shadow: inset var(--focus-ring);
+}
+.bottomNavActive,
+.bottomNavActive:hover {
+  color: var(--brand);
+}
+.bottomNavIconWrap {
+  position: relative;
+  display: inline-flex;
+}
+.bottomNavIcon {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+.bottomNavBadge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    --shell-bottom: 0px;
+    padding-left: var(--sidebar-width);
+  }
+  .bottomNav {
+    top: 0;
+    right: auto;
+    width: var(--sidebar-width);
+    padding: var(--space-4) var(--space-3);
+    background: var(--surface-sunken);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: 0;
+    border-right: 1px solid var(--border);
+  }
+  .navBrand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2) var(--space-4);
+    color: var(--text);
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+  }
+  .navBrand:hover {
+    text-decoration: none;
+  }
+  .navBrandMark {
+    height: 28px;
+    width: auto;
+  }
+  .navBrandLogo {
+    width: auto;
+    max-width: 100%;
+    max-height: 88px;
+  }
+  .bottomNavList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .bottomNavLink {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--space-3);
+    min-height: 36px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: var(--text-md);
+  }
+  .bottomNavLink:hover {
+    background: var(--surface-hover);
+  }
+  .bottomNavActive,
+  .bottomNavActive:hover {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+  .bottomNavActive .bottomNavIcon {
+    color: var(--brand);
+  }
+  .bottomNavIcon {
+    width: 18px;
+    height: 18px;
+  }
+  /* The icon wrapper dissolves so the badge can move to the end of the row */
+  .bottomNavIconWrap {
+    display: contents;
+  }
+  .bottomNavBadge {
+    position: static;
+    order: 3;
+    margin-left: auto;
+  }
+  .bottomNav {
+    display: flex;
+    flex-direction: column;
+    transition: width var(--duration) var(--ease);
+  }
+  .shell {
+    transition: padding-left var(--duration) var(--ease);
+  }
+  .collapseButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    margin-top: auto;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    color: var(--text-subtle);
+    cursor: pointer;
+  }
+  .collapseButton:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+  .collapseButton:focus-visible {
+    box-shadow: var(--focus-ring);
+  }
+
+  /* Collapsed: a strip of icons; labels stay for screen readers and show as tooltips */
+  .collapsed {
+    --sidebar-width: 64px;
+  }
+  .collapsed .bottomNav {
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+  .collapsed .navLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .collapsed .navBrand {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .collapsed .bottomNavLink {
+    position: relative;
+    justify-content: center;
+    padding: 0;
+  }
+  .collapsed .bottomNavBadge {
+    position: absolute;
+    top: 0;
+    right: 2px;
+    margin: 0;
+  }
+  .collapsed .collapseButton {
+    align-self: center;
+  }
+}
+
+/* Paper gets the page only: no navigation, no room kept for the sidebar or bottom bar. */
+@media print {
+  .bottomNav {
+    display: none !important;
+  }
+
+  .shell {
+    --shell-bottom: 0px;
+    padding-left: 0 !important;
+  }
+}
