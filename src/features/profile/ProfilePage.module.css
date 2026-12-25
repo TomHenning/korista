@@ -37,6 +37,45 @@
   gap: var(--space-2);
 }
 
+.calendarSubscribe {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: var(--weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.calendarSubscribe:hover {
+  background: var(--surface-hover);
+  text-decoration: underline;
+}
+
+.calendarLinkRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.calendarLinkRow > :first-child {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.stack p.calendarCopied {
+  color: var(--success);
+}
+
+.stack p.calendarCopyError {
+  color: var(--danger);
+}
+
 /* Read-only facts: label left, value right, hairline between rows */
 .facts {
   margin: 0;

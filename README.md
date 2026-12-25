@@ -33,7 +33,7 @@ To run Korista for your own choir, start with [docs/GETTING-STARTED.md](docs/GET
 
 ## Features
 
-- **Calendar & Attendance** – schedule rehearsals, concerts and other events; members can respond with yes/no/maybe.
+- **Calendar & Attendance** – schedule rehearsals, concerts and other events; members can respond with yes/no/maybe. Members can subscribe to a private read-only calendar feed that syncs event changes and cancellations without including attendance.
 - **Setlists** – concert programmes with songs, intervals and headings, linked to events; shown as chips in the repertoire, with a large-type programme view that keeps the screen on and prints cleanly.
 - **Repertoire** – manage songs with PDF scores, audio rehearsal tracks and lyrics.
 - **Annotations & Notes** – personal and shared notes on scores and lyrics, with group‑based sharing.
@@ -62,13 +62,13 @@ To run Korista for your own choir, start with [docs/GETTING-STARTED.md](docs/GET
                  ┌──► Cloudflare Pages   the app itself (static files)
 Browser (PWA) ───┼──► Supabase           data, sign-in, realtime (Postgres with RLS)
                  └──► Cloudflare Worker  scores and audio in R2 (signed links)
-                            │            push recipients, daily reminders and backups
+                            │            private calendar feeds, push, daily reminders and backups
                             ├──► Supabase (service role)
                             └──► Supabase Edge Function send-push
                                          encrypts and sends web push (VAPID key)
 ```
 
-The browser talks to Supabase directly with the publishable key. Every table has Row Level Security enabled, so the database itself decides what each user may read and write. The Worker checks the user's token on every request and uses the Supabase secret key only for push, reminders and backups. It hands each push message to the `send-push` Edge Function, which alone holds the private VAPID key; the Worker CPU limit on Cloudflare's free plan is too small to encrypt for a whole choir. All secrets live only in Cloudflare Worker secrets, Supabase Edge Function secrets or GitHub repository secrets; the frontend contains only publishable configuration values.
+The browser talks to Supabase directly with the publishable key. Every table has Row Level Security enabled, so the database itself decides what each user may read and write. Authenticated Worker operations verify the user's token. Two read-only URLs need no sign-in: short-lived file links and private calendar feed URLs; the latter are unguessable, revocable, and expose only event titles, times and locations. The Worker keeps only a hash of each calendar token and queries events through a restricted database function. It hands each push message to the `send-push` Edge Function, which alone holds the private VAPID key; the Worker CPU limit on Cloudflare's free plan is too small to encrypt for a whole choir. All secrets live only in Cloudflare Worker secrets, Supabase Edge Function secrets or GitHub repository secrets; the frontend contains only publishable configuration values.
 
 ## Quick start (local development)
 

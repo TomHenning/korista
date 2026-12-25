@@ -19,9 +19,17 @@ vi.mock('../src/avatars', () => ({
   handleAvatarDownload: vi.fn(async () => new Response('ok')),
 }));
 
+vi.mock('../src/calendar', () => ({
+  handleCalendarFeed: vi.fn(async () => new Response('calendar')),
+  handleCalendarRevoke: vi.fn(async () => new Response('revoked')),
+  handleCalendarRotate: vi.fn(async () => new Response('rotated')),
+  handleCalendarStatus: vi.fn(async () => new Response('status')),
+}));
+
 import handler from '../src/index';
 import * as files from '../src/files';
 import * as avatars from '../src/avatars';
+import * as calendar from '../src/calendar';
 
 const mockEnv = {
   FILES: {} as R2Bucket,
@@ -135,6 +143,29 @@ describe('Worker routing', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://app.example');
   });
+
+  it('routes authenticated calendar management and tokenized feed requests', async () => {
+    const status = createRequest('/calendar-feed/status', 'GET');
+    const rotate = createRequest('/calendar-feed', 'POST');
+    const revoke = createRequest('/calendar-feed', 'DELETE');
+    const feed = createRequest(`/calendar-feed/${'a'.repeat(64)}.ics`, 'GET');
+
+    await handler.fetch(status, mockEnv, mockCtx);
+    await handler.fetch(rotate, mockEnv, mockCtx);
+    await handler.fetch(revoke, mockEnv, mockCtx);
+    await handler.fetch(feed, mockEnv, mockCtx);
+
+    expect(calendar.handleCalendarStatus).toHaveBeenCalledWith(status, mockEnv);
+    expect(calendar.handleCalendarRotate).toHaveBeenCalledWith(rotate, mockEnv);
+    expect(calendar.handleCalendarRevoke).toHaveBeenCalledWith(revoke, mockEnv);
+    expect(calendar.handleCalendarFeed).toHaveBeenCalledWith('a'.repeat(64), mockEnv);
+  });
+
+  it('does not cache calendar route errors', async () => {
+    const response = await handler.fetch(createRequest('/calendar-feed/not-a-token.ics', 'GET'), mockEnv, mockCtx);
+    expect(response.status).toBe(404);
+    expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+  });
 });
 
 describe('Worker in the demo', () => {
@@ -149,6 +180,9 @@ describe('Worker in the demo', () => {
     ['/avatar', 'POST'],
     ['/avatar', 'DELETE'],
     ['/avatar/google', 'POST'],
+    ['/calendar-feed/status', 'GET'],
+    ['/calendar-feed', 'POST'],
+    [`/calendar-feed/${'a'.repeat(64)}.ics`, 'GET'],
   ])('refuses %s %s', async (path, method) => {
     const res = await handler.fetch(createRequest(path, method), demoEnv, mockCtx);
     expect(res.status).toBe(403);
@@ -159,6 +193,9 @@ describe('Worker in the demo', () => {
     expect(files.handleUpload).not.toHaveBeenCalled();
     expect(files.handleReplace).not.toHaveBeenCalled();
     expect(files.handleDelete).not.toHaveBeenCalled();
+    expect(calendar.handleCalendarStatus).not.toHaveBeenCalled();
+    expect(calendar.handleCalendarRotate).not.toHaveBeenCalled();
+    expect(calendar.handleCalendarFeed).not.toHaveBeenCalled();
   });
 
   it('still signs download links and serves files', async () => {

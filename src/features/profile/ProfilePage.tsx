@@ -13,14 +13,44 @@ import {
   disablePush,
   type PushState,
 } from '../../lib/push';
-import { fetchOwnProfile, updateOwnProfile, downloadMyData, deleteAccount } from './api';
+import {
+  fetchOwnProfile,
+  updateOwnProfile,
+  downloadMyData,
+  deleteAccount,
+  calendarFeedStatus,
+  rotateCalendarFeed,
+  revokeCalendarFeed,
+} from './api';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { AvatarSection } from './AvatarSection';
-import { DEMO_PASSWORD } from '../../config';
+import { CHOIR_NAME, DEMO_PASSWORD } from '../../config';
 import type { VoicePart } from '../../types/db';
 import { useVoiceParts } from '../../lib/voiceParts';
 
 type Language = 'nb' | 'en';
+
+interface CalendarLinks {
+  webcal: string;
+  google: string;
+  outlook: string;
+}
+
+// Each link hands the feed URL to a calendar that then asks the member to confirm.
+function calendarLinks(url: string): CalendarLinks | null {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return null;
+    const webcal = `webcal://${parsed.host}${parsed.pathname}${parsed.search}${parsed.hash}`;
+    return {
+      webcal,
+      google: `https://calendar.google.com/calendar/render?cid=${encodeURIComponent(webcal)}`,
+      outlook: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(url)}&name=${encodeURIComponent(CHOIR_NAME)}`,
+    };
+  } catch {
+    return null;
+  }
+}
 
 export default function ProfilePage() {
   const { t, i18n } = useTranslation('profile');
@@ -47,6 +77,12 @@ export default function ProfilePage() {
 
   const [downloading, setDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
+
+  const [calendarEnabled, setCalendarEnabled] = useState<boolean | null>(null);
+  const [calendarUrl, setCalendarUrl] = useState<string | null>(null);
+  const [calendarBusy, setCalendarBusy] = useState(false);
+  const [calendarError, setCalendarError] = useState<string | null>(null);
+  const [calendarCopyState, setCalendarCopyState] = useState<'copied' | 'error' | null>(null);
 
   // Fill the form from the profile. Fetch it only if the auth context has none.
   useEffect(() => {
@@ -99,6 +135,22 @@ export default function ProfilePage() {
       cancelled = true;
     };
   }, [t]);
+
+  useEffect(() => {
+    const accessToken = session?.access_token;
+    if (!isActive || !accessToken || DEMO_PASSWORD) return;
+    let cancelled = false;
+    calendarFeedStatus(accessToken)
+      .then((enabled) => {
+        if (!cancelled) setCalendarEnabled(enabled);
+      })
+      .catch(() => {
+        if (!cancelled) setCalendarError(t('calendarError'));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isActive, session?.access_token, t]);
 
   if (loading || localLoading) {
     return <Spinner />;
@@ -199,6 +251,51 @@ export default function ProfilePage() {
     navigate('/login');
   };
 
+  const handleRotateCalendar = async () => {
+    const accessToken = session?.access_token;
+    if (!accessToken) return;
+    setCalendarBusy(true);
+    setCalendarError(null);
+    setCalendarCopyState(null);
+    try {
+      const url = await rotateCalendarFeed(accessToken);
+      setCalendarEnabled(true);
+      setCalendarUrl(url);
+    } catch {
+      setCalendarError(t('calendarError'));
+    } finally {
+      setCalendarBusy(false);
+    }
+  };
+
+  const handleRevokeCalendar = async () => {
+    const accessToken = session?.access_token;
+    if (!accessToken) return;
+    setCalendarBusy(true);
+    setCalendarError(null);
+    setCalendarCopyState(null);
+    try {
+      await revokeCalendarFeed(accessToken);
+      setCalendarEnabled(false);
+      setCalendarUrl(null);
+    } catch {
+      setCalendarError(t('calendarError'));
+    } finally {
+      setCalendarBusy(false);
+    }
+  };
+
+  const handleCopyCalendarUrl = async (url: string) => {
+    setCalendarCopyState(null);
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url);
+      setCalendarCopyState('copied');
+    } catch {
+      setCalendarCopyState('error');
+    }
+  };
+
   const voicePartLabel = (vp: VoicePart | null) => (vp ? voiceParts.label(vp) : t('voicePartNone'));
 
   const roleLabel = (() => {
@@ -211,6 +308,8 @@ export default function ProfilePage() {
         return t('roleMember');
     }
   })();
+
+  const subscribeLinks = calendarUrl ? calendarLinks(calendarUrl) : null;
 
   return (
     <Page width="narrow" title={t('profileTitle')}>
@@ -305,6 +404,88 @@ export default function ProfilePage() {
           {pushError && <ErrorMessage message={pushError} />}
         </Card>
       </Section>
+
+      {!DEMO_PASSWORD && (
+        <Section title={t('calendarTitle')}>
+          <Card className={styles.stack}>
+            <p>{t('calendarText')}</p>
+            {calendarEnabled === null && !calendarError && <p>{t('calendarChecking')}</p>}
+            {calendarEnabled === false && (
+              <div>
+                <Button variant="secondary" size="sm" onClick={() => void handleRotateCalendar()} busy={calendarBusy}>
+                  {t('calendarCreate')}
+                </Button>
+              </div>
+            )}
+            {calendarEnabled === true && (
+              <>
+                <p>{t('calendarEnabled')}</p>
+                {calendarUrl ? (
+                  <>
+                    {subscribeLinks && (
+                      <div className={styles.row}>
+                        <a className={styles.calendarSubscribe} href={subscribeLinks.webcal}>
+                          {t('calendarSubscribe')}
+                        </a>
+                        <a
+                          className={styles.calendarSubscribe}
+                          href={subscribeLinks.google}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {t('calendarSubscribeGoogle')}
+                        </a>
+                        <a
+                          className={styles.calendarSubscribe}
+                          href={subscribeLinks.outlook}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {t('calendarSubscribeOutlook')}
+                        </a>
+                      </div>
+                    )}
+                    <div className={styles.calendarLinkRow}>
+                      <Field label={t('calendarUrl')} value={calendarUrl} readOnly />
+                      <Button
+                        variant="secondary"
+                        onClick={() => void handleCopyCalendarUrl(calendarUrl)}
+                      >
+                        {t('calendarCopyLink')}
+                      </Button>
+                    </div>
+                    {calendarCopyState && (
+                      <p
+                        role="status"
+                        aria-live="polite"
+                        className={
+                          calendarCopyState === 'copied'
+                            ? styles.calendarCopied
+                            : styles.calendarCopyError
+                        }
+                      >
+                        {t(calendarCopyState === 'copied' ? 'calendarCopied' : 'calendarCopyError')}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p className={styles.hint}>{t('calendarUrlHidden')}</p>
+                )}
+                <p>{t('calendarInstructions')}</p>
+                <div className={styles.row}>
+                  <Button variant="secondary" size="sm" onClick={() => void handleRotateCalendar()} busy={calendarBusy}>
+                    {t('calendarRotate')}
+                  </Button>
+                  <Button variant="danger" size="sm" onClick={() => void handleRevokeCalendar()} busy={calendarBusy}>
+                    {t('calendarRevoke')}
+                  </Button>
+                </div>
+              </>
+            )}
+            {calendarError && <ErrorMessage message={calendarError} />}
+          </Card>
+        </Section>
+      )}
 
       <Section title={t('myData')}>
         <Card className={styles.stack}>

@@ -8,7 +8,7 @@
 #   VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY, VITE_FILES_API_URL, VITE_VAPID_PUBLIC_KEY
 #   APP_ORIGIN, VAPID_SUBJECT
 # Optional:
-#   VITE_CHOIR_NAME, VITE_CHOIR_SHORT_NAME   the choir's name in the app (default: Koret)
+#   VITE_CHOIR_NAME, VITE_CHOIR_SHORT_NAME   the choir's name in the app and the calendar feed (default: Koret)
 #   VITE_BRAND_COLOR, VITE_BRAND_COLOR_DARK  brand colour #rrggbb, light and dark mode (docs/DESIGN-SYSTEM.md)
 #   VITE_DEFAULT_LANGUAGE                    nb or en, when the browser asks for neither (default: en)
 #   PAGES_PROJECT                            Cloudflare Pages project (default: korista)
@@ -87,7 +87,8 @@ wrangler deploy --config "$config" \
   --var "SUPABASE_PUBLISHABLE_KEY:$VITE_SUPABASE_PUBLISHABLE_KEY" \
   --var "VAPID_PUBLIC_KEY:$VITE_VAPID_PUBLIC_KEY" \
   --var "APP_ORIGIN:$APP_ORIGIN" \
-  --var "VAPID_SUBJECT:$VAPID_SUBJECT"
+  --var "VAPID_SUBJECT:$VAPID_SUBJECT" \
+  --var "CHOIR_NAME:${VITE_CHOIR_NAME:-Koret}"
 
 # Push notifications are encrypted and sent by the send-push Edge Function, which has the CPU
 # time a free Worker lacks (docs/DESIGN.md). It is deployed when SUPABASE_ACCESS_TOKEN is set;

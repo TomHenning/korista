@@ -74,3 +74,39 @@ export async function deleteAccount(accessToken: string): Promise<void> {
     throw new Error(error.message || 'Failed to delete account');
   }
 }
+
+async function calendarFeedRequest(
+  accessToken: string,
+  method: 'GET' | 'POST' | 'DELETE',
+): Promise<{ enabled: boolean; url?: string }> {
+  const apiUrl = import.meta.env.VITE_FILES_API_URL.replace(/\/$/, '');
+  const path = method === 'GET' ? '/calendar-feed/status' : '/calendar-feed';
+  const response = await fetch(`${apiUrl}${path}`, {
+    method,
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  const result = await response.json().catch(() => ({ error: 'Unknown error' })) as {
+    enabled?: boolean;
+    url?: string;
+    error?: string;
+  };
+  if (!response.ok) {
+    throw new Error(result.error || 'Calendar subscription request failed');
+  }
+  return { enabled: result.enabled === true, url: result.url };
+}
+
+export async function calendarFeedStatus(accessToken: string): Promise<boolean> {
+  const result = await calendarFeedRequest(accessToken, 'GET');
+  return result.enabled;
+}
+
+export async function rotateCalendarFeed(accessToken: string): Promise<string> {
+  const result = await calendarFeedRequest(accessToken, 'POST');
+  if (!result.url) throw new Error('Calendar subscription URL was not returned');
+  return result.url;
+}
+
+export async function revokeCalendarFeed(accessToken: string): Promise<void> {
+  await calendarFeedRequest(accessToken, 'DELETE');
+}

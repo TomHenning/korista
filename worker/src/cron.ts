@@ -16,6 +16,8 @@ const BACKUP_TABLES = [
   'song_files',
   'score_annotations',
   'events',
+  'calendar_subscriptions',
+  'calendar_event_deletions',
   'practice_lists',
   'practice_list_songs',
   'setlists',
@@ -141,6 +143,8 @@ async function remindEvent(env: Env, event: EventRow, now: Date): Promise<number
 // for. Read every table in pages, in a stable order, until a page comes back empty.
 const BACKUP_PAGE_SIZE = 1000;
 const BACKUP_ORDER: Record<string, string> = {
+  calendar_subscriptions: 'user_id',
+  calendar_event_deletions: 'event_id',
   group_members: 'group_id,user_id',
   attendance: 'event_id,user_id',
   message_reads: 'user_id,group_id',

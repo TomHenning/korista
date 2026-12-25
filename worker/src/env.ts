@@ -10,6 +10,8 @@ export interface Env {
   /** Shared with the send-push Supabase Edge Function; sent in the x-push-secret header. */
   PUSH_SECRET: string;
   VAPID_SUBJECT: string;
+  /** The calendar feed's name in members' calendar apps. */
+  CHOIR_NAME?: string;
   /** 'true' in the public demo (docs/DEMO.md): files can be read but not added, changed or deleted, and accounts cannot be deleted. */
   DEMO?: string;
 }

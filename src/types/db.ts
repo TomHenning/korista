@@ -173,6 +173,8 @@ export type Event = {
   /** The practice list the event rehearses. */
   practice_list_id: string | null;
   created_at: string;
+  calendar_updated_at: string;
+  calendar_sequence: number;
 };
 
 export type Setlist = {
@@ -302,7 +304,7 @@ export type SongFileInsert = Omit<SongFile, 'id' | 'created_at'> &
 export type ScoreAnnotationInsert = Omit<ScoreAnnotation, 'id' | 'created_at' | 'updated_at'> &
   Partial<Pick<ScoreAnnotation, 'id' | 'created_at' | 'updated_at'>>;
 
-export type EventInsert = Omit<Event, 'id' | 'created_at'> &
+export type EventInsert = Omit<Event, 'id' | 'created_at' | 'calendar_updated_at' | 'calendar_sequence'> &
   Partial<Pick<Event, 'id' | 'created_at'>>;
 
 export type SetlistInsert = Omit<Setlist, 'id' | 'created_at'> &

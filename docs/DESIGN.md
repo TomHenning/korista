@@ -14,7 +14,8 @@ identifiers and commit messages are in English.
 - i18next + react-i18next. One namespace per feature (see i18n below).
 - Supabase (`@supabase/supabase-js` v2): Postgres with Row Level Security, Auth, Realtime.
 - Files (PDF scores, audio) in Cloudflare R2, served only through our Cloudflare Worker in
-  `worker/`. The Worker also sends web push (`@pushforge/builder`) and runs daily cron jobs.
+  `worker/`. The Worker also serves private read-only calendar feeds, sends web push
+  (`@pushforge/builder`) and runs daily cron jobs.
 - Hosting: Cloudflare Pages (static build of the app) and Cloudflare Workers.
 - PWA: `vite-plugin-pwa` (generateSW). PDF rendering: `pdfjs-dist`. JWT verification in the
   Worker: `jose`.
@@ -136,7 +137,11 @@ Tables (columns beyond id/created_at):
   (null = private, else shared with that group), data jsonb (shapes, see Scores), updated_at.
   Unique (file_id, page, author_id, group_id) with NULLS NOT DISTINCT.
 - `events`: title, kind text check in (rehearsal,concert,other), starts_at, ends_at null,
-  location null, description null, attendance_enabled bool default true, setlist_id null.
+  location null, description null, attendance_enabled bool default true, setlist_id null;
+  calendar sequence and update timestamp track feed changes.
+- Calendar subscriptions: a member can issue, rotate or revoke one secret feed URL. Only its
+  SHA-256 hash is stored. The public Worker feed contains event title, UTC times and location
+  only; event updates increment sequence numbers and deletes become cancellation tombstones.
 - `setlists`: name, notes null, archived, is_current (at most one; the repertoire opens it); `setlist_items`: setlist_id, song_id, position int, note null.
 - `attendance` (event_id, user_id) primary key: response text null check in (yes,no,maybe),
   comment null, present bool null (recorded by an editor), updated_at.
@@ -183,7 +188,8 @@ Every migration task adds tests in `test/db/` that prove its RLS rules both ways
 denied).
 
 ## Files Worker (`worker/`)
-Routes (all except /hooks/* need `Authorization: Bearer <Supabase access token>`; the Worker
+Routes (except /hooks/* and `/calendar-feed/:token.ics` need
+`Authorization: Bearer <Supabase access token>`; the Worker
 verifies it with `jose` against `${SUPABASE_URL}/auth/v1/.well-known/jwks.json`, issuer
 `${SUPABASE_URL}/auth/v1`, audience `authenticated`):
 - `POST /files` (multipart: song_id, kind, voice_part?, file): editor only (checked by calling
@@ -198,6 +204,17 @@ verifies it with `jose` against `${SUPABASE_URL}/auth/v1/.well-known/jwks.json`,
   token needed), streams the R2 object with Content-Type, Content-Length, `Accept-Ranges` and HTTP Range support
   (206) for audio seeking, `Cache-Control: private, max-age=86400`.
 - `DELETE /files/:id`: editor only; deletes the row and the object.
+- `GET /calendar-feed/status`, `POST /calendar-feed`, `DELETE /calendar-feed`: authenticated
+  subscription status, token rotation and revocation. A new 256-bit token is returned only once;
+  the Worker stores its SHA-256 hash using an owner-checked database function.
+- `GET /calendar-feed/:token.ics`: no sign-in; hashes the token, checks that it belongs to an
+  active member, then uses a service-only database function to return minimal event fields.
+  Responses are uncacheable and suppress referrers. Event UIDs remain stable, updates include
+  `SEQUENCE`/`LAST-MODIFIED`, and deletions are sent as `STATUS:CANCELLED`. Timestamps are UTC,
+  which calendar clients display in their local time zone. The feed is named after the choir
+  (`CHOIR_NAME`, set from `VITE_CHOIR_NAME` at deploy) and asks clients to refresh hourly; the
+  client still decides when to fetch. The profile page offers the URL as a `webcal://` link and
+  as Google Calendar and Outlook add-by-URL links, with a copy button as the fallback.
 - `POST /hooks/message` (header `x-hook-secret` = HOOK_SECRET; called by a Supabase database
   webhook on messages insert): sends web push to members of the message's group except the
   author, removes subscriptions that return 404/410.
@@ -238,7 +255,8 @@ click. Unread counts from `unread_counts()`: red Badge on the Meldinger tab and 
 screen (iOS 16.4+): the profile page explains this.
 
 ## Security
-RLS on every table, default deny. The Worker re-checks every request. Security headers in
+RLS on every table, default deny. Authenticated Worker operations verify the member's token;
+the calendar feed checks its private bearer URL against a stored token hash. Security headers in
 `public/_headers`: CSP (self, the Supabase URL, the files Worker URL; no inline scripts),
 `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`,
 `Permissions-Policy`. GDPR: data in the EU (Supabase region eu-north-1 Stockholm or eu-central-1),

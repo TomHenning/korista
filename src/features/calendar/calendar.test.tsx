@@ -64,6 +64,8 @@ const concert: CalendarEvent = {
   setlist_id: null,
   practice_list_id: null,
   created_at: '2027-01-01T00:00:00.000Z',
+  calendar_updated_at: '2027-01-01T00:00:00.000Z',
+  calendar_sequence: 0,
 };
 
 describe('groupByMonth', () => {

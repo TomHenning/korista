@@ -3,6 +3,24 @@
 Every Korista release, newest first. Each section becomes the release note on GitHub
 (docs/RELEASES.md): **Upgrade steps** says what an installation must do before it deploys.
 
+## 1.1.0
+
+### Upgrade steps
+
+Before deploying, run `supabase/migrations/0002_calendar_subscriptions.sql` in the Supabase SQL
+editor. No steps are needed after deployment.
+
+### New
+
+- Members can subscribe to a private iCalendar feed from their profile and add it to a mobile
+  calendar app. New, changed and cancelled events sync when that app refreshes the subscription.
+  The feed contains event details only, never attendance or member information. Members can
+  rotate or revoke the subscription link.
+- Subscribing takes one tap: **Subscribe in calendar app** (`webcal://`), **Add to Google
+  Calendar** or **Add to Outlook**, with a copy button for the HTTPS URL as a fallback.
+- The feed carries the choir's name and asks calendar apps to refresh every hour. Each app
+  still refreshes on its own schedule; Google Calendar can take up to a day.
+
 ## 1.0.0
 
 The first public release of Korista: a self-hosted, installable web app for choirs, built

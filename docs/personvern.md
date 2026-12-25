@@ -26,6 +26,8 @@ Vi lagrer følgende opplysninger om medlemmene:
 - personlige og delte notater på noter (PDF)
 - avstemningsstemmer i avstemninger
 - push-abonnement (nettleserens varselsnøkkel og endepunkt – ikke innholdet i varslene)
+- en hash av en privat kalenderlenke hvis du oppretter et kalenderabonnement; selve lenken
+  lagres ikke i databasen
 - filer som lastes opp av redaktører: noter (PDF) og lydfiler/øvefiler
 - innloggingsinformasjon fra Google, Microsoft eller e-postlenke. Vi lagrer aldri passord.
 
@@ -50,6 +52,12 @@ Opplysningene brukes til å:
   medlemmer telles sammen med andre, men i en liten stemme kan tallene likevel gi et hint.
 - I avstemninger kan medlemmene i gruppen se hvem som har stemt på hva.
 - Øvefiler for én stemme ser bare medlemmene med den stemmen og redaktørene.
+- En kalenderlenke viser bare arrangementstitler, tidspunkt og sted. Alle som får lenken kan
+  hente kalenderen uten å logge inn, så den må behandles som et passord. Lenken kan byttes eller
+  tilbakekalles i profilsiden. Fremmøte, svar og medlemsopplysninger er ikke med. Velger du
+  «Legg til i Google Kalender» eller «Legg til i Outlook», får Google eller Microsoft lenken og
+  henter kalenderen med den. En minimal
+  kanselleringsoppføring blir beholdt slik at kalenderapper kan fjerne slettede arrangementer.
 
 ## 4. Rettslig grunnlag
 
@@ -81,6 +89,9 @@ Opplysningene lagres så lenge du er medlem av koret. Inaktive medlemmer (for ek
 eller som har sluttet) kan logge inn, men ser bare sin egen profil. Ved utmelding eller sletting
 fjernes opplysningene dine. Kopier i sikkerhetskopiene forsvinner når kopiene slettes, senest etter 30 dager. Sikkerhetskopier (en JSON-kopi av alle tabellene i databasen) lagres i
 R2-bøtten under `backups/` og slettes automatisk etter 30 dager.
+Kanselleringsoppføringer for slettede arrangementer beholdes for synkronisering; de inneholder
+bare arrangementets ID, tittel, tidspunkt og sted. Kalenderapper som allerede har synkronisert
+arrangementet kan beholde sin egen kopi også etter at lenken er tilbakekalt.
 
 ## 7. Dine rettigheter
 

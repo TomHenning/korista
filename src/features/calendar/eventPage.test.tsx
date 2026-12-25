@@ -30,6 +30,8 @@ describe('EventPage', () => {
       setlist_id: null,
       practice_list_id: practiceList?.id ?? null,
       created_at: '2027-01-01T00:00:00Z',
+      calendar_updated_at: '2027-01-01T00:00:00Z',
+      calendar_sequence: 0,
       setlist: null,
       practiceList,
     };

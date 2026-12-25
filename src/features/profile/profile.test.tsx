@@ -18,6 +18,9 @@ vi.mock('./api', () => ({
   updateOwnProfile: vi.fn(),
   downloadMyData: vi.fn(),
   deleteAccount: vi.fn(),
+  calendarFeedStatus: vi.fn(),
+  rotateCalendarFeed: vi.fn(),
+  revokeCalendarFeed: vi.fn(),
 }));
 
 vi.mock('../../lib/auth', () => ({
@@ -95,12 +98,16 @@ beforeEach(() => {
     messages: [],
   });
   vi.mocked(api.deleteAccount).mockResolvedValue(undefined);
+  vi.mocked(api.calendarFeedStatus).mockResolvedValue(false);
+  vi.mocked(api.rotateCalendarFeed).mockResolvedValue('https://files.example/calendar-feed/private-token.ics');
+  vi.mocked(api.revokeCalendarFeed).mockResolvedValue(undefined);
   vi.mocked(push.isPushSupported).mockReturnValue(true);
   vi.mocked(push.isIosNeedingInstall).mockReturnValue(false);
   vi.mocked(push.getPushState).mockResolvedValue('off');
   vi.mocked(push.enablePush).mockResolvedValue(undefined);
   vi.mocked(push.disablePush).mockResolvedValue(undefined);
   vi.mocked(i18nModule.setLanguage).mockResolvedValue(undefined);
+  Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
 });
 
 describe('Saving the profile', () => {
@@ -377,6 +384,100 @@ describe('Download my data', () => {
     });
 
     clickSpy.mockRestore();
+  });
+});
+
+describe('Calendar subscription', () => {
+  it('creates a private feed URL and can revoke the subscription', async () => {
+    const user = userEvent.setup();
+    renderAt(<ProfilePage />, '/profile');
+
+    await user.click(await screen.findByRole('button', { name: 'Opprett abonnementslenke' }));
+    expect(await screen.findByLabelText('Privat abonnementslenke')).toHaveValue(
+      'https://files.example/calendar-feed/private-token.ics',
+    );
+    expect(screen.getByText(/ikke oppmøter eller medlemmenes svar/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Tilbakekall lenken' }));
+    await waitFor(() => {
+      expect(api.revokeCalendarFeed).toHaveBeenCalledWith('token-abc');
+    });
+    expect(await screen.findByRole('button', { name: 'Opprett abonnementslenke' })).toBeInTheDocument();
+  });
+
+  it('offers a native calendar link and copies the HTTPS fallback by keyboard', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    renderAt(<ProfilePage />, '/profile');
+
+    await user.click(await screen.findByRole('button', { name: 'Opprett abonnementslenke' }));
+
+    expect(await screen.findByRole('link', { name: 'Abonner i kalenderappen' })).toHaveAttribute(
+      'href',
+      'webcal://files.example/calendar-feed/private-token.ics',
+    );
+    const httpsUrl = 'https://files.example/calendar-feed/private-token.ics';
+    expect(screen.getByLabelText('Privat abonnementslenke')).toHaveValue(httpsUrl);
+    expect(screen.getByText(/Hvis ingen av dem virker, kopier HTTPS-adressen ovenfor/i))
+      .toBeInTheDocument();
+
+    const copyButton = screen.getByRole('button', { name: 'Kopier lenken' });
+    copyButton.focus();
+    await user.keyboard('{Enter}');
+
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(httpsUrl));
+    expect(await screen.findByRole('status')).toHaveTextContent('Kalenderlenken er kopiert.');
+  });
+
+  it('offers Google Calendar and Outlook links that carry the feed URL', async () => {
+    const user = userEvent.setup();
+    renderAt(<ProfilePage />, '/profile');
+
+    await user.click(await screen.findByRole('button', { name: 'Opprett abonnementslenke' }));
+
+    const google = await screen.findByRole('link', { name: 'Legg til i Google Kalender' });
+    expect(google).toHaveAttribute(
+      'href',
+      'https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Ffiles.example%2Fcalendar-feed%2Fprivate-token.ics',
+    );
+    const outlook = screen.getByRole('link', { name: 'Legg til i Outlook' });
+    expect(outlook).toHaveAttribute(
+      'href',
+      'https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Ffiles.example%2Fcalendar-feed%2Fprivate-token.ics&name=Koret',
+    );
+    for (const link of [google, outlook]) {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('announces clipboard failures and retains the selectable HTTPS URL', async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: vi.fn().mockRejectedValue(new Error('Clipboard denied')) },
+    });
+    renderAt(<ProfilePage />, '/profile');
+
+    await user.click(await screen.findByRole('button', { name: 'Opprett abonnementslenke' }));
+    await user.click(screen.getByRole('button', { name: 'Kopier lenken' }));
+
+    expect(await screen.findByRole('status')).toHaveTextContent(
+      'Kunne ikke kopiere lenken. Merk og kopier HTTPS-adressen i stedet.',
+    );
+    expect(screen.getByLabelText('Privat abonnementslenke')).toHaveValue(
+      'https://files.example/calendar-feed/private-token.ics',
+    );
+  });
+
+  it('shows an active subscription without recovering its secret URL', async () => {
+    vi.mocked(api.calendarFeedStatus).mockResolvedValue(true);
+    renderAt(<ProfilePage />, '/profile');
+
+    expect(await screen.findByText('Lenken vises bare når den opprettes. Opprett en ny hvis du ikke lenger har den; den gamle slutter da å virke.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Opprett ny lenke' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tilbakekall lenken' })).toBeInTheDocument();
   });
 });
 

@@ -33,13 +33,15 @@ describe('table privileges (new Supabase projects grant no row access by default
   it('gives the service role (the Worker) row access to every app table', async () => {
     const tables = await publicTables();
     expect(tables.length).toBeGreaterThanOrEqual(18);
+    const readOnlyTables = new Set(['calendar_subscriptions', 'calendar_event_deletions']);
     for (const table of tables) {
       for (const privilege of ['SELECT', 'INSERT', 'UPDATE', 'DELETE']) {
         const res = await db.query<{ ok: boolean }>(
           'SELECT has_table_privilege($1, $2, $3) AS ok',
           ['service_role', `public.${table}`, privilege]
         );
-        expect(`${table} ${privilege} ${res.rows[0]?.ok}`).toBe(`${table} ${privilege} true`);
+        const expected = privilege === 'SELECT' || !readOnlyTables.has(table);
+        expect(`${table} ${privilege} ${res.rows[0]?.ok}`).toBe(`${table} ${privilege} ${expected}`);
       }
     }
   });
